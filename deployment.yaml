@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: urlshortener-deployment
+  labels:
+    app: urlshortener
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: urlshortener
+  template:
+    metadata:
+      labels:
+        app: urlshortener
+    spec:
+      containers:
+      - name: urlshortener
+        image: urlshortener:local
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 80
+          name: http
+        env:
+        - name: ConnectionStrings__DefaultConnection
+          value: "Host=postgres-service;Port=5432;Database=urlshortener;Username=urlshortener;Password=urlshortener123"
+        - name: ASPNETCORE_URLS
+          value: "http://+:80"
